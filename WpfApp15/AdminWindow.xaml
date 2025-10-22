@@ -1,0 +1,160 @@
+﻿<Window x:Class="WpfApp15.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp15"
+        mc:Ignorable="d"
+        Title="AdminWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button
+                 x:Name="btn_addproduct"
+                  Grid.Column="0"
+                   Height="40"
+                   FontSize="20"
+                   Content="Add Product"
+                   FontWeight="Bold"
+                   FontStyle="Italic"
+                   BorderBrush="Black"
+                   BorderThickness="2"
+                   Width="200"
+                   Margin="10" 
+                   Background="#FF268E1D" Click="btn_addproduct_Click"/>
+            <Button 
+                   x:Name="btn_deleteProduct"
+                  Grid.Column="1"
+                   Height="40"
+                   FontSize="20"
+                   Content="Delete Product"
+                   FontWeight="Bold"
+                   FontStyle="Italic"
+                   BorderBrush="Black"
+                   BorderThickness="2"
+                   Width="200"
+                   Margin="10" 
+                   Background="#FFD1270F" Click="btn_deleteProduct_Click"/>
+            <Button 
+                  x:Name="btn_edit"
+                  Grid.Column="2"
+                   Height="40"
+                   FontSize="20"
+                   Content="Edit Product"
+                   FontWeight="Bold"
+                   FontStyle="Italic"
+                   BorderBrush="Black"
+                   BorderThickness="2"
+                   Width="200"
+                   Margin="10" 
+                   Background="#FF2E2F95" Click="btn_edit_Click"/>
+
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel  
+           Grid.Column="0"
+           Orientation="Horizontal">
+                <Label       
+           Content="Product Name:"
+           FontSize="20"
+           Width="150"
+           Height="40"
+            FontWeight="Bold"
+           FontStyle="Italic"/>
+                <TextBox
+           BorderBrush="Black"
+           BorderThickness="2"
+           x:Name="txt_productname"
+          Width="100"
+           Height="30"
+           FontSize="20"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Label 
+        Content="Amount:"
+        FontSize="20"
+         Width="120"
+        Height="40"
+         FontWeight="Bold"
+           FontStyle="Italic"/>
+                <TextBox
+           BorderBrush="Black"
+           BorderThickness="2"
+           x:Name="txt_quantity2"
+           Width="120"
+           Height="30"
+           FontSize="20"                  
+           VerticalAlignment="Center"
+           HorizontalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel  Orientation="Horizontal"
+               Grid.Column="2">
+                <Label
+                  Height="40"
+                   FontSize="20"
+                   Content="Price:"
+                    FontWeight="Bold"
+                     FontStyle="Italic"          
+                     Width="60"
+                     Background="White"
+/>
+                <TextBox Grid.Column="2"
+                       BorderBrush="Black"
+                      BorderThickness="2"
+                      x:Name="txt_price"
+                       Width="150"
+                       Height="30"
+                        FontSize="20"
+       VerticalAlignment="Center"
+     HorizontalAlignment="Center"/>
+
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="2">
+
+            <Label                  
+                   Height="40"
+                   FontSize="20"
+                   Content="Product ID:"
+                   FontWeight="Bold"
+                   FontStyle="Italic"
+                   Width="130"
+                   Margin="10" HorizontalAlignment="Left"/>
+
+            <TextBox Grid.Column="2"
+                       BorderBrush="Black"
+                      BorderThickness="2"
+                      x:Name="txt_Id"
+                       Width="150"
+                       Height="30"
+                        FontSize="20" Margin="-380,0,0,0"/>
+        </Grid>
+        <Grid Grid.Row="3">
+            <DataGrid 
+               x:Name="dataGridProducts"
+               AutoGenerateColumns="False"
+               Margin="10" SelectionChanged="dataGridProducts_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Product Name" Binding="{Binding  Product_Name}" Width="200"/>
+                    <DataGridTextColumn Header="Price" Binding="{Binding  Product_Price}" Width="200"/>
+                    <DataGridTextColumn Header="Amount" Binding="{Binding Product_Amount }"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>
